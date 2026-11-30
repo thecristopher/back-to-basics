@@ -77,6 +77,11 @@ test("a text the tool does not have, or a placeholder it does not fill, is refus
   ]);
 });
 
+test("Malenia summoned back when lessons asked questions still holds with her old recall texts", () => {
+  const texts = { es: { recall_prompt: "Lo que recuerdas", recall_blank: "(silencio)", working_recall: "Escucho…" } };
+  assert.deepEqual(personaProblems({ ...claire, texts }), []);
+});
+
 test("a persona missing a moment names the one missing", () => {
   const { debrief, ...rest } = everyMoment("Malenia:");
   assert.deepEqual(personaProblems(personaWith({ es: rest })), ['"lines.es.debrief" must list at least one line']);

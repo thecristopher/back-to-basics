@@ -84,17 +84,6 @@ function learnedLines({ t, paint }, takeaway) {
 }
 
 /**
- * The question that closes the lesson, asked right after the card, and how to answer it.
- * @param {{ t: object, paint: object }} ctx
- * @param {{ id: string, question?: string | null }} data
- * @returns {string[]} empty when the lesson asks nothing
- */
-export function closingLines({ t, paint }, data) {
-  if (!data.question) return [];
-  return ["", paint.bold(t.closingQuestion), ...wrapWords(data.question).map((line) => `  ${line}`), paint.dim(t.answerClosing(data.id))];
-}
-
-/**
  * The level up, on a block of its own after the lesson instead of a line lost under it.
  * @param {{ t: object, paint: object }} ctx
  * @param {{ levelUp?: number | null }} data

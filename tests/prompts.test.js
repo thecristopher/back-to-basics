@@ -170,10 +170,10 @@ test("the lesson Claire forges teaches the theory first, with examples that buil
   assert.match(prompt, /2 or 3 small code examples on problems different from the exercise, each one a step beyond the last/);
 });
 
-test("Malenia's closing question is theory, never a trip to the terminal", () => {
+test("Malenia's lesson ends on its typical mistakes, never on a question for Inde to answer", () => {
   const prompt = exercisePrompt({ ...base, purpose: "practice" });
-  assert.match(prompt, /one theory question that checks the learner understood the concept/);
-  assert.match(prompt, /never asks them to run, try, test, write, change, implement or look up anything/);
+  assert.match(prompt, /5\. Typical mistakes/);
+  assert.doesNotMatch(prompt, /closing question|6\. /);
 });
 
 test("the statement backs what Inde will use with the rule and an example with its result", () => {

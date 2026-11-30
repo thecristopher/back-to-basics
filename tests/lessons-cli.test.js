@@ -78,18 +78,9 @@ test("passing an exercise has Claire talk about that exercise", async () => {
   assert.equal(firstPass.persona.line, `${solved.title} cayó limpio, Inde. +${firstPass.xp} XP para la cita.`);
 });
 
-test("Claire answers what Inde remembered of the lesson's question", async () => {
-  const answer = await btb(["recall", solved.id, "--answer=un Map deja llaves que no son texto"]);
-  assert.equal(answer.answer, "un Map deja llaves que no son texto");
-  assert.match(answer.question, /\?/);
-  assert.match(answer.feedback, /Casi, Inde/);
-  assert.match(forgeLog, /Claire está leyendo lo que recordaste/);
-});
-
-test("a recall with no answer still gets the coach's feedback", async () => {
-  const answer = await btb(["recall", solved.id]);
-  assert.equal(answer.answer, "");
-  assert.ok(answer.feedback.length > 0);
+test("a pass closes the lesson without leaving Inde a question to answer", () => {
+  assert.equal(firstPass.question, undefined);
+  assert.ok(!firstPass.text.some((line) => line.includes("btb recall")));
 });
 
 test("with no coach the brief is the lesson itself", async () => {

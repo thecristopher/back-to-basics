@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { conceptStanding, ghostVerdict, isOnsite, lessonQuestion, redoStart } from "../src/actions/arena.js";
+import { conceptStanding, ghostVerdict, isOnsite, redoStart } from "../src/actions/arena.js";
 import { parseBtbJson, parseNodeTest, parseVitest, solutionLine } from "../src/actions/report.js";
 
 const path = { path: { levels: [1, 2, 3, 4, 5, 6].map((level) => ({ level })) } };
@@ -35,17 +35,6 @@ test("Claire beats her ghost, falls behind it or ties it", () => {
 test("there is no ghost to race when a time is missing", () => {
   assert.equal(ghostVerdict(null, 420), null);
   assert.equal(ghostVerdict(300, null), null);
-});
-
-test("the lesson's closing question comes out of its last section", () => {
-  const lesson = "# Closures\nUna función recuerda.\n\n## Errores típicos\n- Olvidar el return.\n\n## Para pensar\n¿Qué recuerda la carta que Malenia guardó?\n";
-  assert.equal(lessonQuestion(lesson), "¿Qué recuerda la carta que Malenia guardó?");
-});
-
-test("a lesson that asks nothing at the end has no question", () => {
-  assert.equal(lessonQuestion("# Fechas\n\n## Errores típicos\n- Contar desde 0."), null);
-  assert.equal(lessonQuestion("# Sin secciones"), null);
-  assert.equal(lessonQuestion(null), null);
 });
 
 test("a stack frame inside the solution gives the line to point at", () => {

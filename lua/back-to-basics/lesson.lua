@@ -2,8 +2,6 @@
 local actions = require("back-to-basics.actions")
 local arena = require("back-to-basics.actions.arena")
 local coach = require("back-to-basics.coach")
-local coach_actions = require("back-to-basics.actions.coach")
-local ui = require("back-to-basics.ui")
 
 local M = {}
 
@@ -103,37 +101,7 @@ function M.advance(host, passed, ms)
   open_next(host, wait)
 end
 
----Closes a lesson the moment it passes: its last question in a float, then the coach answers on the
----stage with what the lesson taught. <Esc> on the question skips straight to on_done.
----@param host BtbHost
----@param passed table btb submit --json of a pass
----@param on_done fun(staged: boolean) staged when the coach took the stage to answer
-function M.close(host, passed, on_done)
-  if not passed.question or coach.on_stage() then
-    return on_done(false)
-  end
-  local question = coach_actions.wrap(passed.question, math.min(72, vim.o.columns - 10))
-  ui.ask(
-    question,
-    { title = passed.title or passed.id, prompt = host.messages.closing_prompt },
-    function(answer)
-      if answer == nil then
-        return on_done(false)
-      end
-      host.run({ "recall", passed.id, "--closing", "--answer=" .. answer }, function(data)
-        if data.error then
-          host.notify(data.error, vim.log.levels.WARN)
-        end
-        local text = arena.closing_text(passed, answer, data.feedback, host.messages)
-        coach.stage(speaker(host, passed), coach.pages(text), function()
-          on_done(true)
-        end)
-      end, host.progress)
-    end
-  )
-end
-
----Gives a level up its own moment on the stage, after the lesson closed and before what comes next.
+---Gives a level up its own moment on the stage, right after the pass and before what comes next.
 ---@param host BtbHost
 ---@param passed table btb submit --json of a pass
 ---@param on_done fun(staged: boolean) staged when the stage opened for it
@@ -148,47 +116,6 @@ function M.celebrate(host, passed, on_done)
       on_done(true)
     end
   )
-end
-
--- the coach reads an answer while the next question is typed, the last one shows its wait
-local function answer_back(host, entry, given, is_last, on_back)
-  host.run({ "recall", entry.id, "--answer=" .. (given.answer or "") }, function(data)
-    if data.error then
-      host.notify(data.error, vim.log.levels.WARN)
-    end
-    given.feedback = data.feedback
-    on_back()
-  end, is_last and host.progress or nil)
-end
-
--- each review that left a question is asked from memory first, the recap only comes once the
--- coach has answered every one
-local function recall(host, questions, on_done)
-  if #questions == 0 then
-    return on_done("")
-  end
-  local answers = {}
-  local waiting = #questions
-  local function on_back()
-    waiting = waiting - 1
-    if waiting == 0 then
-      on_done(arena.recall_text(answers, host.messages))
-    end
-  end
-  local function ask(index)
-    local entry = questions[index]
-    if not entry then
-      return
-    end
-    local question = coach_actions.wrap(entry.question, math.min(72, vim.o.columns - 10))
-    ui.ask(question, { title = entry.title, prompt = host.messages.recall_prompt }, function(answer)
-      local given = { title = entry.title, question = entry.question, answer = answer }
-      table.insert(answers, given)
-      answer_back(host, entry, given, index == #questions, on_back)
-      ask(index + 1)
-    end)
-  end
-  ask(1)
 end
 
 -- calls on_done once every one of the runs has answered, with their answers in the same order
@@ -221,18 +148,16 @@ function M.start(host)
         host.notify(prepared.error, vim.log.levels.WARN)
       end
     end)
-    recall(host, arena.recall_questions(today), function(remembered)
-      local greeting = greet.line or (today.persona and today.persona.line)
-      coach.stage(
-        speaker(host, today),
-        coach.pages(joined(greeting, remembered, report_text(today))),
-        function(confirmed)
-          if confirmed then
-            open_next(host)
-          end
+    local greeting = greet.line or (today.persona and today.persona.line)
+    coach.stage(
+      speaker(host, today),
+      coach.pages(joined(greeting, report_text(today))),
+      function(confirmed)
+        if confirmed then
+          open_next(host)
         end
-      )
-    end)
+      end
+    )
   end, host.progress)
 end
 

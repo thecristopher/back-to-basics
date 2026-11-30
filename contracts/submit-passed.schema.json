@@ -115,13 +115,6 @@
       "type": "integer",
       "description": "the XP the day aims for"
     },
-    "question": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "the question that closes the lesson, answered with btb recall --closing"
-    },
     "repeat": {
       "type": "boolean"
     },

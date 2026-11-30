@@ -146,7 +146,6 @@ const MARKDOWN = {
   lesson: "# Closures\nUna función recuerda dónde nació, como Claire recuerda Raccoon City.\n",
   brief: "Inde, hoy toca algo bonito. Lee bien y escríbelo tú.\n",
   hint: "Tu código todavía no regresa nada, Inde. Mira qué entrega tu función al final.\n",
-  recall: "Casi, Inde: la función recuerda su scope, no una copia.\n",
   greet: "Hola, Inde. Ayer peleaste bonito, hoy seguimos.\n",
   debrief: "Cerramos el día, Inde. Mañana más.\n",
   preview: '```jsx\nimport { LikeButton } from "./solution.jsx";\n\nexport default function Preview() {\n  return <LikeButton initial={14} />;\n}\n```\n',

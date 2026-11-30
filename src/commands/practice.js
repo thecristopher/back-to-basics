@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { ghostVerdict, isOnsite, lessonQuestion } from "../actions/arena.js";
+import { ghostVerdict, isOnsite } from "../actions/arena.js";
 import { isUnfinished, nextPending, slotFor, undrawnSlotTrack } from "../actions/queue.js";
-import { accuracyOf, closingLines, lessonCard, levelUpLines, takeawayOf } from "../actions/complete.js";
+import { accuracyOf, lessonCard, levelUpLines, takeawayOf } from "../actions/complete.js";
 import { daySummary } from "../actions/recap.js";
 import { conceptTitle } from "../actions/graph.js";
 import { noteResult, standingOf } from "../actions/mastery.js";
@@ -206,7 +206,6 @@ function renderPass(ctx, data, placement) {
   const after = data.day ? ["", ...renderSummary(ctx, data.day)] : [paint.dim(t.afterPass)];
   return [
     ...lessonCard(ctx, data),
-    ...closingLines(ctx, data),
     ...levelUpLines(ctx, data, ctx.coach),
     "",
     ...conceptNote(ctx, data),
@@ -301,10 +300,10 @@ async function passed(ctx, exercise, record, result) {
   return { data, text: renderPass(ctx, data, placement) };
 }
 
-// the lesson's last word: the idea it leaves and the question that checks it stuck
+// the lesson's last word: the idea it leaves
 async function closingOf(exercise) {
   const lesson = await readTextIfExists(exerciseFiles(exercise).lesson);
-  return { takeaway: takeawayOf(exercise, lesson), question: lessonQuestion(lesson) };
+  return { takeaway: takeawayOf(exercise, lesson) };
 }
 
 // what the run log tells about the round: which tests tripped the learner, how many runs it took,

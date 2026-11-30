@@ -21,7 +21,6 @@
   "dayXp": 7,
   "dailyGoal": 40,
   "takeaway": "Una función recuerda las variables del lugar donde nació. Ese closure te da estado privado: nadie de afuera lo toca si no le das una función para hacerlo.",
-  "question": "¿Qué pasa si dos métodos del objeto modifican la misma variable del closure?",
   "text": [
     "★ ¡Lección completada! ★",
     "Contador con closure · 5/5 tests · Con batalla",
@@ -33,11 +32,6 @@
     "  Una función recuerda las variables del lugar donde nació.",
     "  Ese closure te da estado privado: nadie de afuera lo toca si",
     "  no le das una función para hacerlo.",
-    "",
-    "Para cerrar",
-    "  ¿Qué pasa si dos métodos del objeto modifican la misma",
-    "  variable del closure?",
-    "Responde con tus palabras: btb recall node/create-counter --closing --answer=\"...\"",
     "",
     "Devolver un valor con return vuelve el 2026-11-17 con un ejercicio nuevo.",
     "Sigue: btb next   Compara: btb reveal   Revisión: btb review"

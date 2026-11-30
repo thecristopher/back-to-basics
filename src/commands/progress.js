@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
-import { conceptStanding, lessonQuestion } from "../actions/arena.js";
+import { conceptStanding } from "../actions/arena.js";
 import { conceptTitle } from "../actions/graph.js";
 import { currentLevel } from "../actions/levels.js";
 import { standingOf } from "../actions/mastery.js";
@@ -8,7 +7,6 @@ import { freshExercises, reviewSlotOf, slotTrack } from "../actions/queue.js";
 import { exerciseState } from "../actions/record.js";
 import { streakDays } from "../actions/streak.js";
 import { franchiseOf } from "../actions/cast.js";
-import { exerciseFiles } from "../lib/catalog.js";
 import { dayOf } from "../lib/state.js";
 import { bar } from "../utils/text.js";
 import { conceptReviewsOf, ensureQueue, isPlacementRunning, levelNow, lockOf, openTracks, progressOf, trackOf } from "./shared.js";
@@ -65,13 +63,7 @@ function queueLine({ t, paint, coach }, item, isNext) {
   return `  ${mark} [${item.track}] ${item.title}  ${tag}`;
 }
 
-// the lesson's closing question, so an editor can ask it before showing the recap
-function questionOf(exercise) {
-  const file = exerciseFiles(exercise).lesson;
-  return existsSync(file) ? lessonQuestion(readFileSync(file, "utf8")) : null;
-}
-
-// the last exercise the learner solved on a concept, whose lesson question warms the review up
+// the last exercise the learner solved on a concept, the one the recap names
 function lastSolvedOn(ctx, track, concept) {
   const solved = ctx.catalog.exercises.filter(
     (exercise) => exercise.track === track && exercise.conceptIds?.[0] === concept && ctx.state.exercises[exercise.id]?.firstSolvedAt,
@@ -79,8 +71,7 @@ function lastSolvedOn(ctx, track, concept) {
   return solved.sort((a, b) => ctx.state.exercises[b.id].lastSolvedAt.localeCompare(ctx.state.exercises[a.id].lastSolvedAt))[0] ?? null;
 }
 
-// a concept the day reviews: where it stands, and the question of the last exercise solved on it, so an
-// editor can ask it from memory before the fresh exercise opens
+// a concept the day reviews: where it stands and the last exercise solved on it
 function recapItem(ctx, { track, concept, id }) {
   const last = lastSolvedOn(ctx, track, concept);
   const entry = ctx.state.mastery[track]?.concepts?.[concept];
@@ -96,7 +87,6 @@ function recapItem(ctx, { track, concept, id }) {
     standing: standingOf(entry),
     dueAt: entry?.dueAt ?? null,
     mastered: false,
-    question: last ? questionOf(last) : null,
   };
 }
 
