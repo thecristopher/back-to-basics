@@ -256,17 +256,13 @@
       "working_test": "Ensayas el golpe, nada se registra…",
       "working_brief": "Preparo la lección…",
       "working_review": "Examino tu espada…",
-      "working_recall": "Escucho lo que recuerdas…",
       "working_greet": "Trazo el camino de hoy…",
       "working_debrief": "Repaso el combate de hoy…",
       "working_lessons": "Abro tus pergaminos…",
       "ready": "Listo",
       "coach_on": "He vuelto.",
       "coach_off": "Guardaré silencio.",
-      "stage_start": "Cuando estés listo, <CR> y comienza el duelo.",
-      "recall_prompt": "Lo que recuerdas",
-      "recall_header": "Lo que recordaste del combate",
-      "recall_blank": "(silencio)"
+      "stage_start": "Cuando estés listo, <CR> y comienza el duelo."
     },
     "en": {
       "todayHeader": "Today, {date}. The blade awaits.",
@@ -296,17 +292,13 @@
       "working_test": "You rehearse the strike, nothing is recorded…",
       "working_brief": "I prepare the lesson…",
       "working_review": "I examine your blade…",
-      "working_recall": "I listen to what you remember…",
       "working_greet": "I draw today's road…",
       "working_debrief": "I go over today's battle…",
       "working_lessons": "I open your scrolls…",
       "ready": "Ready",
       "coach_on": "I have returned.",
       "coach_off": "I will keep my silence.",
-      "stage_start": "When you are ready, <CR> and the duel begins.",
-      "recall_prompt": "What you remember",
-      "recall_header": "What you remembered of the battle",
-      "recall_blank": "(silence)"
+      "stage_start": "When you are ready, <CR> and the duel begins."
     }
   }
 }

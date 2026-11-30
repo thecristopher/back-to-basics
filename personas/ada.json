@@ -234,17 +234,13 @@
       "working_test": "Ensayo, esto no queda registrado…",
       "working_brief": "Te preparo el informe…",
       "working_review": "Leo tu solución con lupa…",
-      "working_recall": "Leo lo que recordaste…",
       "working_greet": "Preparo el plan del día…",
       "working_debrief": "Reviso cómo salió la misión…",
       "working_lessons": "Saco tus expedientes…",
       "ready": "Listo",
       "coach_on": "Volví. No me extrañaste, ¿verdad?",
       "coach_off": "Desaparezco un rato.",
-      "stage_start": "Cuando quieras, <CR> y entramos.",
-      "recall_prompt": "Lo que recuerdas",
-      "recall_header": "Lo que me contaste",
-      "recall_blank": "(silencio sospechoso)"
+      "stage_start": "Cuando quieras, <CR> y entramos."
     },
     "en": {
       "todayHeader": "Today, {date}. New mission.",
@@ -274,17 +270,13 @@
       "working_test": "A rehearsal, nothing on the record…",
       "working_brief": "Getting your briefing ready…",
       "working_review": "Going over your solution closely…",
-      "working_recall": "Reading what you remembered…",
       "working_greet": "Drawing up today's plan…",
       "working_debrief": "Reviewing how the mission went…",
       "working_lessons": "Pulling your files…",
       "ready": "Ready",
       "coach_on": "I'm back. You didn't miss me, did you?",
       "coach_off": "I'll disappear for a while.",
-      "stage_start": "Whenever you're ready, <CR> and we go in.",
-      "recall_prompt": "What you remember",
-      "recall_header": "What you told me",
-      "recall_blank": "(suspicious silence)"
+      "stage_start": "Whenever you're ready, <CR> and we go in."
     }
   }
 }

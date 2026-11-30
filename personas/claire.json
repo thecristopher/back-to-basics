@@ -259,17 +259,13 @@
       "working_test": "Probando, esto no cuenta…",
       "working_brief": "Te preparo la lección…",
       "working_review": "Leo tu solución con calma…",
-      "working_recall": "Leo lo que recordaste…",
       "working_greet": "Te preparo el día…",
       "working_debrief": "Repaso cómo te fue hoy…",
       "working_lessons": "Saco tus lecciones…",
       "ready": "Listo, guapo",
       "coach_on": "Ya volví.",
       "coach_off": "Me quedo calladita, pero aquí sigo.",
-      "stage_start": "Cuando quieras, <CR> y entramos.",
-      "recall_prompt": "Lo que te acuerdas",
-      "recall_header": "Lo que me contaste",
-      "recall_blank": "(te quedaste callado)"
+      "stage_start": "Cuando quieras, <CR> y entramos."
     },
     "en": {
       "todayHeader": "Today, {date}. Helmet on.",
@@ -299,17 +295,13 @@
       "working_test": "Trying it, this one doesn't count…",
       "working_brief": "Getting your lesson ready…",
       "working_review": "Reading your solution, no rush…",
-      "working_recall": "Reading what you remembered…",
       "working_greet": "Getting your day ready…",
       "working_debrief": "Going over how today went…",
       "working_lessons": "Pulling out your lessons…",
       "ready": "Ready, handsome",
       "coach_on": "I'm back.",
       "coach_off": "I'll keep quiet, but I'm still here.",
-      "stage_start": "Whenever you're ready, <CR> and we go in.",
-      "recall_prompt": "What you remember",
-      "recall_header": "What you told me",
-      "recall_blank": "(you went quiet)"
+      "stage_start": "Whenever you're ready, <CR> and we go in."
     }
   }
 }

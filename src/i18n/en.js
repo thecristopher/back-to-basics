@@ -20,7 +20,6 @@ Practice
   greet                 your coach greets you with yesterday and today. --again for a new one
   debrief               your coach closes the day with how each exercise went
   prepare               gets your coach's day ready: her greeting and her lines for each exercise
-  recall <id>           your coach answers what you remembered of its lesson's question. --answer="..."
 
 Path
   placement [track]     placement test: Claude measures you and draws your path. --restart to take it again
@@ -83,8 +82,6 @@ Coach
   whatYouLearned: "What you learned",
   dailyGoal: (bar, xp, goal) => `Daily goal ${bar} ${xp}/${goal} XP`,
   dailyGoalMet: (bar, xp, goal) => `Daily goal ${bar} ${xp}/${goal} XP, done!`,
-  closingQuestion: "To close",
-  answerClosing: (id) => `Answer in your own words: btb recall ${id} --closing --answer="..."`,
   timeTaken: (time, minutes, within) => `${time} ${within ? `(within ${minutes} min)` : `(target: ${minutes} min)`}`,
   mastered: "★ Mastered. It will not come back for review.",
   nextReviewOn: (date) => `Next review: ${date}`,
@@ -125,8 +122,6 @@ Coach
   reviewLocked: "The review comes after the tests pass.",
   preparingGreet: (who) => `${who} is getting your day ready...`,
   preparingDebrief: (who) => `${who} is going over how today went...`,
-  recalling: (who, title) => `${who} is reading what you remembered of "${title}"...`,
-  noRecallQuestion: (id) => `The lesson of ${id} leaves no question to remember.`,
   reviewing: (who, title) => `${who} is reviewing ${title}, this can take a minute...`,
 
   placementIntro: (who, title) =>

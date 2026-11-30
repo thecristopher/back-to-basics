@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { accuracyOf, closingLines, lessonCard, levelUpLines, takeawayOf, workedTime, wrapWords } from "../src/actions/complete.js";
+import { accuracyOf, lessonCard, levelUpLines, takeawayOf, workedTime, wrapWords } from "../src/actions/complete.js";
 import es from "../src/i18n/es.js";
 import { bar, createPaint } from "../src/utils/text.js";
 
@@ -64,15 +64,6 @@ test("the time is the real work the editor measured, never beside a contradictin
 test("without a measure the clock tells the time, and past the target it says so", () => {
   assert.equal(workedTime(es, { seconds: 1200, activeSeconds: null, minutes: 15 }), "20m 00s (meta: 15 min)");
   assert.equal(workedTime(es, { seconds: null, minutes: 15 }), "");
-});
-
-test("the lesson's closing question follows the card with how to answer it", () => {
-  const lines = closingLines(ctx, { id: "node/carta-de-claire", question: "¿Qué recuerda la carta que Claire guardó?" });
-  assert.deepEqual(lines, ["", "Para cerrar", "  ¿Qué recuerda la carta que Claire guardó?", 'Responde con tus palabras: btb recall node/carta-de-claire --closing --answer="..."']);
-});
-
-test("a lesson that asks nothing closes without a question", () => {
-  assert.deepEqual(closingLines(ctx, { id: "x", question: null }), []);
 });
 
 test("a progress bar past its total stays full instead of breaking", () => {

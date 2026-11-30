@@ -10,7 +10,7 @@ import { placement } from "./commands/placement.js";
 import { hint, next, reveal, skip, start, submit, test } from "./commands/practice.js";
 import { preview } from "./commands/preview.js";
 import { list, plan, status, today } from "./commands/progress.js";
-import { recall, review } from "./commands/review.js";
+import { review } from "./commands/review.js";
 import { leaveLockedTracks } from "./commands/shared.js";
 import { loadCatalog } from "./lib/catalog.js";
 import { loadConfig } from "./lib/config.js";
@@ -26,7 +26,7 @@ import { createPaint } from "./utils/text.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const COMMANDS = { today, next, start, submit, test, hint, skip, reveal, review, placement, path, forge, learn, setup, status, plan, list, persona, lesson, lessons, brief, redo, recall, greet, debrief, prepare, preview, pause, resume };
+const COMMANDS = { today, next, start, submit, test, hint, skip, reveal, review, placement, path, forge, learn, setup, status, plan, list, persona, lesson, lessons, brief, redo, greet, debrief, prepare, preview, pause, resume };
 
 // --persona=none silences the one in btb.config.json for a single run, and --character with
 // --franchise summons a character who has no persona yet as the coach of the day, --bond saying
@@ -80,7 +80,7 @@ async function createContext(config, t, flags) {
 // a paused lesson keeps its clock still, so nothing that counts the round runs until btb resume
 const PAUSE_BLOCKED = new Set(["submit", "test", "hint", "skip"]);
 
-const READS_PROGRESS_ONLY = new Set(["forge", "brief", "lesson", "lessons", "test", "recall", "greet", "debrief", "prepare", "preview"]);
+const READS_PROGRESS_ONLY = new Set(["forge", "brief", "lesson", "lessons", "test", "greet", "debrief", "prepare", "preview"]);
 
 function print(report, json) {
   // the text rides along so an editor can show exactly what the terminal would

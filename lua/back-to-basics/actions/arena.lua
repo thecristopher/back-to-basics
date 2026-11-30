@@ -1,5 +1,5 @@
 -- Pure pieces of the fight around a solution: failing tests on their lines, the boss fight the
--- config can stage, the questions asked before a recap and Claude's review beside the reference.
+-- config can stage and Claude's review beside the reference.
 local M = {}
 
 local function first_line(text)
@@ -77,59 +77,6 @@ function M.fight(data)
   end
   local passed = data.passed or 0
   return { id = data.id, remaining = data.total - passed, total = data.total, ok = data.ok == true }
-end
-
----The reviews due today that left a question to think about, to ask before showing the recap.
----@param today table btb today --json
----@return { id: string, title: string, question: string }[]
-function M.recall_questions(today)
-  local questions = {}
-  for _, item in ipairs((today and today.recap) or {}) do
-    if item.question and vim.trim(item.question) ~= "" then
-      table.insert(questions, { id = item.id, title = item.title, question = item.question })
-    end
-  end
-  return questions
-end
-
----What you answered from memory and what the coach said about it, written above the recap.
----@param answers { title: string, question: string, answer: string|nil, feedback: string|nil }[]
----@param messages table<string, string>
----@return string
-function M.recall_text(answers, messages)
-  local blocks = {}
-  for _, entry in ipairs(answers) do
-    local answer = entry.answer and vim.trim(entry.answer) ~= "" and entry.answer
-      or messages.recall_blank
-    local block = ("%s\n%s\n› %s"):format(entry.title, entry.question, answer)
-    if entry.feedback and vim.trim(entry.feedback) ~= "" then
-      block = block .. "\n\n" .. vim.trim(entry.feedback)
-    end
-    table.insert(blocks, block)
-  end
-  if #blocks == 0 then
-    return ""
-  end
-  return messages.recall_header .. "\n\n" .. table.concat(blocks, "\n\n")
-end
-
----What the stage says once the lesson's closing question is answered: the question and the answer,
----the coach's feedback and the idea the lesson leaves.
----@param passed table btb submit --json of a pass, with question and takeaway
----@param answer string what the learner wrote, may be blank
----@param feedback string|nil the coach's answer from btb recall --closing
----@param messages table<string, string>
----@return string
-function M.closing_text(passed, answer, feedback, messages)
-  local given = vim.trim(answer) ~= "" and answer or messages.recall_blank
-  local blocks = { ("%s\n› %s"):format(passed.question, given) }
-  if feedback and vim.trim(feedback) ~= "" then
-    table.insert(blocks, vim.trim(feedback))
-  end
-  if type(passed.takeaway) == "string" and passed.takeaway ~= "" then
-    table.insert(blocks, ("%s\n%s"):format(messages.what_you_learned, passed.takeaway))
-  end
-  return table.concat(blocks, "\n\n")
 end
 
 ---What the stage says for a level up: the banner and the coach's own line for it, when she has one.

@@ -34,7 +34,6 @@ export const EDITOR_TEXTS = {
   working_test: "trying the tests on save, nothing is recorded",
   working_brief: "the coach prepares the lesson",
   working_review: "the coach reviews the solution",
-  working_recall: "the coach reads what they remembered",
   working_greet: "the coach prepares the day",
   working_debrief: "the coach goes over how the day went",
   working_lessons: "opening the lesson library",
@@ -42,10 +41,10 @@ export const EDITOR_TEXTS = {
   coach_on: "the coach was turned back on",
   coach_off: "the coach was silenced",
   stage_start: "the briefing is over, press <CR> to open the exercise",
-  recall_prompt: "label of the box where they type an answer from memory",
-  recall_header: "heading over the answers they gave from memory",
-  recall_blank: "shown when they left an answer blank",
 };
+
+/** Texts personas summoned before the lesson questions went away may still carry, accepted and never shown. */
+export const RETIRED_TEXTS = new Set(["working_recall", "recall_prompt", "recall_header", "recall_blank"]);
 
 /**
  * The placeholders a voiced text may carry, null when the text cannot be voiced.

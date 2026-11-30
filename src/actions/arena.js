@@ -40,19 +40,6 @@ export function ghostVerdict(seconds, ghostSeconds) {
   return "tied";
 }
 
-/**
- * The question a lesson leaves to think about: its last section, when that section asks something.
- * @param {string | null} markdown the lesson
- * @returns {string | null}
- */
-export function lessonQuestion(markdown) {
-  if (!markdown) return null;
-  const sections = markdown.split(/^##\s+.*$/m);
-  if (sections.length < 2) return null;
-  const last = sections[sections.length - 1].trim();
-  return last.includes("?") ? last : null;
-}
-
 const STANDING_ORDER = { weak: 0, learning: 1, owned: 2 };
 
 function trackRows(trackId, entries, track) {

@@ -28,13 +28,6 @@ export const STATEMENT_RULES = [
 ];
 
 /**
- * The question that closes a lesson, asked after the pass and again when the concept comes back
- * for review. Answered in words, never at the keyboard.
- */
-export const CLOSING_QUESTION_RULE =
-  "- The lesson's last section is one theory question that checks the learner understood the concept: why something works the way it does, what a short piece of code shown in the question gives back and why, the difference between two ideas, or when to pick one over the other. It is answered in 1 to 3 sentences of their own words with what the lesson taught. It never asks them to run, try, test, write, change, implement or look up anything: no console, no terminal, no new version of the code, no searching outside the lesson.";
-
-/**
  * How the lesson teaches: the theory first, then examples that build on each other.
  * Shared with the prompt that writes the lessons of exercises forged before lessons existed.
  */
@@ -45,8 +38,6 @@ export const LESSON_RULES = [
   "  3. How it works: the rules underneath, the way a good textbook explains them (the syntax, what the language does step by step, the order things happen in, what it gives back).",
   "  4. Examples: 2 or 3 small code examples on problems different from the exercise, each one a step beyond the last, each with its result written out and 1 or 2 lines on why it gives that.",
   "  5. Typical mistakes: 2 to 4 bullets, each with the wrong idea and the right one, at least one of them as a tiny wrong next to right snippet.",
-  "  6. The closing question.",
-  CLOSING_QUESTION_RULE,
 ];
 
 /** The worked example must be one the tests assert, so the reference passing them proves it true. */

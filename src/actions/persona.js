@@ -1,4 +1,4 @@
-import { placeholdersOf } from "../i18n/voiced.js";
+import { placeholdersOf, RETIRED_TEXTS } from "../i18n/voiced.js";
 import { duration } from "../utils/text.js";
 
 /** The moments a persona has lines for, in the order a day goes through them. */
@@ -72,6 +72,7 @@ function worldProblems(world, name) {
 }
 
 function textProblems(language, key, text) {
+  if (RETIRED_TEXTS.has(key)) return [];
   const allowed = placeholdersOf(key);
   if (!allowed) return [`"texts.${language}.${key}" is not a text a persona can voice`];
   if (!isText(text)) return [`"texts.${language}.${key}" must be a non empty string`];

@@ -20,7 +20,6 @@ Práctica
   greet                 tu coach te saluda con lo de ayer y lo de hoy. --again para otro
   debrief               tu coach cierra el día con cómo te fue en cada ejercicio
   prepare               deja listo el día de tu coach: su saludo y sus líneas de cada ejercicio
-  recall <id>           tu coach comenta lo que recordaste de la pregunta de su lección. --answer="..."
 
 Camino
   placement [pista]     examen de ubicación: Claude te mide y traza tu camino. --restart para repetirlo
@@ -83,8 +82,6 @@ Coach
   whatYouLearned: "Lo que aprendiste",
   dailyGoal: (bar, xp, goal) => `Meta del día ${bar} ${xp}/${goal} XP`,
   dailyGoalMet: (bar, xp, goal) => `Meta del día ${bar} ${xp}/${goal} XP ¡cumplida!`,
-  closingQuestion: "Para cerrar",
-  answerClosing: (id) => `Responde con tus palabras: btb recall ${id} --closing --answer="..."`,
   timeTaken: (time, minutes, within) => `${time} ${within ? `(dentro de ${minutes} min)` : `(meta: ${minutes} min)`}`,
   mastered: "★ Dominado. Ya no vuelve a repaso.",
   nextReviewOn: (date) => `Próximo repaso: ${date}`,
@@ -125,8 +122,6 @@ Coach
   reviewLocked: "La revisión llega después de que pasen los tests.",
   preparingGreet: (who) => `${who} está preparando tu día...`,
   preparingDebrief: (who) => `${who} está repasando cómo te fue hoy...`,
-  recalling: (who, title) => `${who} está leyendo lo que recordaste de "${title}"...`,
-  noRecallQuestion: (id) => `La lección de ${id} no deja ninguna pregunta para recordar.`,
   reviewing: (who, title) => `${who} está revisando ${title}, puede tardar un minuto...`,
 
   placementIntro: (who, title) =>

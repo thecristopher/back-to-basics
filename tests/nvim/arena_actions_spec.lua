@@ -74,56 +74,6 @@ describe("back-to-basics arena actions", function()
     end)
   end)
 
-  describe("recall", function()
-    it("asks the questions the recapped lessons left", function()
-      local today = {
-        recap = {
-          {
-            id = "node/closures",
-            title = "Closures",
-            question = "What does Malenia's letter remember?",
-          },
-          { id = "node/dates", title = "Dates" },
-        },
-      }
-      assert.are.same({
-        {
-          id = "node/closures",
-          title = "Closures",
-          question = "What does Malenia's letter remember?",
-        },
-      }, arena.recall_questions(today))
-    end)
-
-    it("writes Inde's answers above the recap, blanks included", function()
-      local text = arena.recall_text({
-        { title = "Closures", question = "Why?", answer = "It keeps its scope" },
-        { title = "Dates", question = "When?", answer = "" },
-      }, messages)
-      assert.truthy(text:find("What you remembered", 1, true))
-      assert.truthy(text:find("› It keeps its scope", 1, true))
-      assert.truthy(text:find("› (no answer)", 1, true))
-    end)
-
-    it("writes Malenia's feedback under each answer", function()
-      local text = arena.recall_text({
-        {
-          title = "Closures",
-          question = "Why?",
-          answer = "It keeps its scope",
-          feedback = "True. The scope stays, not a copy.",
-        },
-      }, messages)
-      assert.truthy(
-        text:find("› It keeps its scope\n\nTrue. The scope stays, not a copy.", 1, true)
-      )
-    end)
-
-    it("writes nothing when there was nothing to ask", function()
-      assert.are.equal("", arena.recall_text({}, messages))
-    end)
-  end)
-
   describe("review_anchors", function()
     it("anchors the remarks that name a line, in English or Spanish", function()
       local review =
@@ -134,33 +84,6 @@ describe("back-to-basics arena actions", function()
         { line = 12, text = "L12 could return early" },
       }, arena.review_anchors(review))
     end)
-  end)
-
-  describe("closing_text", function()
-    local passed = {
-      question = "What does Claire's love letter remember?",
-      takeaway = "A function remembers where it was born.",
-    }
-
-    it("puts Claire's answer, the coach's feedback and the takeaway on the stage", function()
-      assert.are.equal(
-        "What does Claire's love letter remember?\n› Its scope\n\nRight, its scope.\n\nWhat you learned\nA function remembers where it was born.",
-        arena.closing_text(passed, "Its scope", "Right, its scope.", messages)
-      )
-    end)
-
-    it(
-      "says the answer was blank and still closes with the takeaway when the coach is silent",
-      function()
-        local text = arena.closing_text(passed, "  ", nil, messages)
-        assert.are.equal(
-          "What does Claire's love letter remember?\n› "
-            .. messages.recall_blank
-            .. "\n\nWhat you learned\nA function remembers where it was born.",
-          text
-        )
-      end
-    )
   end)
 
   describe("level_up_text", function()
