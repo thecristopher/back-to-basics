@@ -1,17 +1,17 @@
 import { conceptTitle } from "./graph.js";
 import { standingOf } from "./mastery.js";
-import { isInterviewLevel } from "./prompts/exercise.js";
-
 /**
- * True when the exercise belongs to one of the last 2 levels of its drawn path, the onsite ones.
+ * True when the exercise belongs to the final level of its drawn path, the boss fight an editor
+ * stages. The level before it is written like an onsite too, but only the last one is the boss.
  * Placement probes never count, they come before any path.
  * @param {{ path?: { levels: object[] } | null } | undefined} track
  * @param {{ level: number, placement?: boolean }} exercise
  * @returns {boolean}
  */
 export function isOnsite(track, exercise) {
-  if (!track || exercise.placement) return false;
-  return isInterviewLevel(track, { level: exercise.level });
+  const total = track?.path?.levels?.length ?? 0;
+  if (total === 0 || exercise.placement) return false;
+  return exercise.level === total;
 }
 
 /**

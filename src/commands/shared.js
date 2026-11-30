@@ -350,7 +350,7 @@ export async function openExercise(ctx, exercise) {
     // a bug hunt opens on code that already carries the learner's last mistake on this concept
     format: exercise.format ?? "build",
     placement: isPlacementQuestion(ctx.state, exercise.id),
-    // the last 2 levels of the path are onsite fights, an editor can stage them as one
+    // the final level of the path is the boss fight, an editor can stage it as one
     onsite: isOnsite(trackOf(ctx, exercise.track), exercise),
     // an editor keeps the clock and the hints in sight while the learner writes
     startedAt: record.startedAt,

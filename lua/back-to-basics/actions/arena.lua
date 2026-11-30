@@ -1,4 +1,4 @@
--- Pure pieces of the fight around a solution: failing tests on their lines, the onsite fight the
+-- Pure pieces of the fight around a solution: failing tests on their lines, the boss fight the
 -- config can stage, the questions asked before a recap and Claude's review beside the reference.
 local M = {}
 
@@ -68,7 +68,7 @@ function M.failure_diagnostics(data, line_count, messages)
   return diagnostics
 end
 
----What the config needs to stage an onsite fight, nil when the run is not one.
+---What the config needs to stage the boss fight of a path's final level, nil when the run is not one.
 ---@param data table a btb test or submit --json answer
 ---@return { id: string, remaining: integer, total: integer, ok: boolean }|nil
 function M.fight(data)

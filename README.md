@@ -97,7 +97,7 @@ If the toolchain is missing, `setup` tells you what to install. If the commands 
 
 ## A path from zero to an onsite
 
-Every bundled track lives in `tracks/<id>.json` as a graph of concepts: levels in order, and in each one 3 to 6 concepts with an id, a title in Spanish and English and a line on where it is used in real work. Node and Python climb 14 levels, from returning a value to an LRU cache with TTL, a rate limiter or an idempotent ledger. React climbs to machine coding rounds and LLM to a Bedrock gateway and guarded agents. The last 2 levels of every track are the onsite ones.
+Every bundled track lives in `tracks/<id>.json` as a graph of concepts: levels in order, and in each one 3 to 6 concepts with an id, a title in Spanish and English and a line on where it is used in real work. Node and Python climb 14 levels, from returning a value to an LRU cache with TTL, a rate limiter or an idempotent ledger. React climbs to machine coding rounds and LLM to a Bedrock gateway and guarded agents. The last 2 levels of every track are the onsite ones, and the final one is the boss: an editor that listens to `BtbFight` stages every exercise there as a fight.
 
 Each new exercise teaches one concept, picked in this order: one you missed last time, then one you solved clean only once, then the next new one. How big the step is depends on where you stand on it. A first exercise is the gentlest version, a second one asks a little more in a new situation, and after a miss the next one comes back a step smaller and aimed straight at what tripped you. The exercise may lean on what you already met, never on what comes later.
 
@@ -268,8 +268,8 @@ vim.api.nvim_create_autocmd("User", {
 
 vim.api.nvim_create_autocmd("User", {
   pattern = "BtbFight",
-  -- event.data: { id, remaining, total, ok } after every run of an exercise from the last 2 levels
-  -- of its path, the onsite ones, to stage it as a fight that loses one test at a time
+  -- event.data: { id, remaining, total, ok } after every run of an exercise from the final level
+  -- of its path, the boss, to stage it as a fight that loses one test at a time
   callback = function(event) end,
 })
 
