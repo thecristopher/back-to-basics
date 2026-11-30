@@ -1,5 +1,6 @@
--- The fight around a solution: failing tests sit on the lines they broke at, an onsite run tells the
--- config how many tests still stand, and the reference opens beside your solution as a diff.
+-- The fight around a solution: failing tests sit on the lines they broke at, a run on the final
+-- level tells the config how many tests still stand, and the reference opens beside your solution
+-- as a diff.
 local actions = require("back-to-basics.actions.arena")
 
 local M = {}
@@ -41,7 +42,7 @@ function M.show_failures(data, redo, messages)
   end
 end
 
----Tells the config how an onsite fight stands after a run, through User BtbFight.
+---Tells the config how the boss fight of a path's final level stands after a run, through User BtbFight.
 ---@param data table a btb test or submit --json answer
 function M.announce_fight(data)
   local fight = actions.fight(data)

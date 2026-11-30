@@ -359,7 +359,7 @@ local function passed(data, after)
   lesson.close(host, data, celebrate)
 end
 
--- the failing tests go on their lines and an onsite fight reaches the config, whatever the run was
+-- the failing tests go on their lines and the boss fight reaches the config, whatever the run was
 local function after_run(data, redo)
   arena.show_failures(data, redo, opts.messages)
   arena.announce_fight(data)

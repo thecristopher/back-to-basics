@@ -5,10 +5,13 @@ import { parseBtbJson, parseNodeTest, parseVitest, solutionLine } from "../src/a
 
 const path = { path: { levels: [1, 2, 3, 4, 5, 6].map((level) => ({ level })) } };
 
-test("the last 2 levels of Claire's path are onsite fights", () => {
-  assert.equal(isOnsite(path, { level: 5 }), true);
+test("only the final level of Claire's path is the boss fight", () => {
   assert.equal(isOnsite(path, { level: 6 }), true);
-  assert.equal(isOnsite(path, { level: 4 }), false);
+  assert.equal(isOnsite(path, { level: 5 }), false);
+});
+
+test("a track with no drawn path has no boss for Inde to face", () => {
+  assert.equal(isOnsite({ path: null }, { level: 1 }), false);
 });
 
 test("a placement probe is never an onsite fight, even at Malenia's level", () => {
