@@ -61,15 +61,38 @@ describe("back-to-basics arena actions", function()
 
   describe("fight", function()
     it("stages an onsite run with the tests still standing", function()
-      local data = { id = "node/orders", onsite = true, passed = 2, total = 5, ok = false }
-      assert.are.same(
-        { id = "node/orders", remaining = 3, total = 5, ok = false },
-        arena.fight(data)
-      )
+      local data =
+        { id = "node/orders", title = "Orders", onsite = true, passed = 2, total = 5, ok = false }
+      assert.are.same({
+        id = "node/orders",
+        remaining = 3,
+        total = 5,
+        ok = false,
+        onsite = true,
+        title = "Orders",
+        practice = false,
+      }, arena.fight(data))
     end)
 
-    it("stages nothing for a regular level or a crash with no tests", function()
-      assert.is_nil(arena.fight({ id = "node/date", onsite = false, passed = 1, total = 2 }))
+    it(
+      "stages a regular level too, naming the test that fell and whether Claire only tried",
+      function()
+        local fight = arena.fight({
+          id = "node/date",
+          title = "Date night",
+          passed = 1,
+          total = 2,
+          practice = true,
+          failures = { { name = "books the table for two" } },
+        })
+        assert.is_false(fight.onsite)
+        assert.is_true(fight.practice)
+        assert.are.equal(1, fight.remaining)
+        assert.are.equal("books the table for two", fight.fallen)
+      end
+    )
+
+    it("stages nothing for a crash with no tests", function()
       assert.is_nil(arena.fight({ id = "node/date", onsite = true, passed = 0, total = 0 }))
     end)
   end)
