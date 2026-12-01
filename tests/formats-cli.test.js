@@ -73,7 +73,7 @@ test("a weak concept whose mistake btb knows comes back as a bug hunt with that 
   assert.match(hunt.starter, /n > 0/, "the starter carries the bug, it is not empty");
   const opened = await btb(["start", result.forged[0]]);
   assert.equal(opened.format, "debug");
-  assert.ok(opened.text[0].includes("caza de bugs"));
+  assert.ok(opened.text.some((line) => line.includes("caza de bugs")), "the header names it a bug hunt");
 });
 
 test("the levels that prepare the onsite ask every solution for its Big O", async () => {

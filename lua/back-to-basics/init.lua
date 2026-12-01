@@ -207,7 +207,18 @@ function M.focus(buf)
     vim.b[buf].completion = false
     vim.b[buf].copilot_enabled = false
   end
-  vim.api.nvim_exec_autocmds("User", { pattern = "BtbFocus", data = { buf = buf } })
+  vim.api.nvim_exec_autocmds("User", {
+    pattern = "BtbFocus",
+    data = {
+      buf = buf,
+      id = vim.b[buf].btb_exercise,
+      title = vim.b[buf].btb_title,
+      track = vim.b[buf].btb_track,
+      level = vim.b[buf].btb_level,
+      onsite = vim.b[buf].btb_onsite == true,
+      redo = vim.b[buf].btb_redo == true,
+    },
+  })
 end
 
 -- tells the config what is getting ready ahead, so it can show it somewhere small: "forge", "brief",

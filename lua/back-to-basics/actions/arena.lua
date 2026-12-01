@@ -68,15 +68,27 @@ function M.failure_diagnostics(data, line_count, messages)
   return diagnostics
 end
 
----What the config needs to stage the boss fight of a path's final level, nil when the run is not one.
+---What the config needs to stage a run as a fight: the tests still standing, the exercise's title,
+---whether it is the boss of a path's final level, whether it only tried the tests and the first test
+---that fell. nil when the run counted no tests.
 ---@param data table a btb test or submit --json answer
----@return { id: string, remaining: integer, total: integer, ok: boolean }|nil
+---@return { id: string, remaining: integer, total: integer, ok: boolean, onsite: boolean, title?: string, practice: boolean, fallen?: string }|nil
 function M.fight(data)
-  if not data or not data.onsite or not data.id or not data.total or data.total == 0 then
+  if not data or not data.id or not data.total or data.total == 0 then
     return nil
   end
   local passed = data.passed or 0
-  return { id = data.id, remaining = data.total - passed, total = data.total, ok = data.ok == true }
+  local first = type(data.failures) == "table" and data.failures[1] or nil
+  return {
+    id = data.id,
+    remaining = data.total - passed,
+    total = data.total,
+    ok = data.ok == true,
+    onsite = data.onsite == true,
+    title = data.title,
+    practice = data.practice == true,
+    fallen = type(first) == "table" and first.name or nil,
+  }
 end
 
 ---What the stage says for a level up: the banner and the coach's own line for it, when she has one.

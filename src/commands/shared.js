@@ -6,6 +6,7 @@ import { isOnsite } from "../actions/arena.js";
 import { HINT_COST } from "../actions/xp.js";
 import { generalHintsSeen } from "../actions/hints.js";
 import { franchiseOf } from "../actions/cast.js";
+import { introCard } from "../actions/stage.js";
 import { waitingFor } from "../actions/unlock.js";
 import { drawPath } from "../lib/architect.js";
 import { existsSync } from "node:fs";
@@ -307,11 +308,15 @@ function tagOf(t, data) {
   return data.format === "debug" ? t.tagBugHunt : t.tagNew;
 }
 
-function renderOpen({ t, paint }, data) {
+function renderOpen({ t, paint, persona }, data) {
   const tag = tagOf(t, data);
   const reviewing = data.reviewOf ? [paint.dim(t.reviewingConcept(data.reviewOf))] : [];
   const rank = data.difficulty ? t.difficulty(data.difficulty) : t.level(data.level);
+  // the coach's world stages the exercise like a boss walking in
+  const card = introCard(data, franchiseOf(persona), `${data.track} · ${rank}`).map(paint.yellow);
   return [
+    ...card,
+    "",
     `${paint.bold(`[${data.track} ${rank}] ${data.title}`)}  ${paint.yellow(tag)}  ${paint.dim(t.minutes(data.minutes))}`,
     `${t.concepts}: ${data.concepts.join(", ")}`,
     ...reviewing,
