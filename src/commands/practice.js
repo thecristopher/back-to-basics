@@ -25,6 +25,8 @@ import { dayOf, recordOf } from "../lib/state.js";
 import { saveTrack } from "../lib/tracks.js";
 import { redoPath, solutionPath } from "../lib/workspace.js";
 import { duration, excerpt } from "../utils/text.js";
+import { franchiseOf } from "../actions/cast.js";
+import { clearedLine, fallenLine, healthBar } from "../actions/stage.js";
 import { nextPlacement, notePlacementResult, placement, renderPlacementNote } from "./placement.js";
 import {
   ensureQueue,
@@ -115,13 +117,21 @@ function afterFailLine(t, data) {
   return data.hintsLeft > 0 ? t.afterFail : t.afterFailNoHints;
 }
 
-function renderFailure({ t, paint }, data) {
+// the boss still standing over a run that fell: the world's death words on the first failing test,
+// then how much of the boss is left
+function fallenStage({ paint, persona }, data) {
+  const franchise = franchiseOf(persona);
+  return [paint.bold(paint.red(fallenLine(data.failures, franchise))), paint.red(healthBar(data.passed, data.total, franchise)), ""];
+}
+
+function renderFailure(ctx, data) {
+  const { t, paint } = ctx;
   const after = paint.dim(afterFailLine(t, data));
   if (data.unapproved) return [paint.red(t.unapproved(data.track))];
   if (data.unsupported) return [paint.red(t.tsUnsupported)];
   if (data.timedOut) return [paint.red(t.timedOut(data.timeoutSeconds)), after];
   if (data.crashed) return [paint.red(t.crashed), ...excerpt(data.stderr, 12), after];
-  const lines = [paint.red(t.failedCount(data.passed, data.total, data.attempt))];
+  const lines = [...fallenStage(ctx, data), paint.red(t.failedCount(data.passed, data.total, data.attempt))];
   for (const test of data.failures) {
     lines.push(`  ${paint.red("✗")} ${test.name}`, ...excerpt(test.message, 8).map(paint.dim));
   }
@@ -205,6 +215,8 @@ function renderPass(ctx, data, placement) {
   const { t, paint } = ctx;
   const after = data.day ? ["", ...renderSummary(ctx, data.day)] : [paint.dim(t.afterPass)];
   return [
+    paint.bold(paint.yellow(clearedLine(franchiseOf(ctx.persona)))),
+    "",
     ...lessonCard(ctx, data),
     ...levelUpLines(ctx, data, ctx.coach),
     "",
@@ -355,11 +367,14 @@ export async function submit(ctx, [query], flags = {}) {
   return result.ok ? passed(ctx, exercise, record, result) : failed(ctx, exercise, record, result);
 }
 
-function renderTrial({ t, paint }, data) {
+function renderTrial(ctx, data) {
+  const { t, paint } = ctx;
   if (data.ok) return [paint.green(t.trialPassed(data.passed, data.total)), paint.dim(t.trialAfterPass)];
   if (data.timedOut) return [paint.red(t.timedOut(data.timeoutSeconds))];
   if (data.crashed) return [paint.red(t.crashed), ...excerpt(data.stderr, 12)];
-  const lines = [paint.red(t.trialFailed(data.passed, data.total))];
+  // a try only shows how much of the boss is left, death is for the runs that count
+  const bar = paint.red(healthBar(data.passed, data.total, franchiseOf(ctx.persona)));
+  const lines = [bar, paint.red(t.trialFailed(data.passed, data.total))];
   for (const test of data.failures) {
     lines.push(`  ${paint.red("✗")} ${test.name}`, ...excerpt(test.message, 8).map(paint.dim));
   }

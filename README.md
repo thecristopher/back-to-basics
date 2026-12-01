@@ -96,7 +96,7 @@ If the toolchain is missing, `setup` tells you what to install. If the commands 
 
 ## A path from zero to an onsite
 
-Every bundled track lives in `tracks/<id>.json` as a graph of concepts: levels in order, and in each one 3 to 6 concepts with an id, a title in Spanish and English and a line on where it is used in real work. Node and Python climb 14 levels, from returning a value to an LRU cache with TTL, a rate limiter or an idempotent ledger. React climbs to machine coding rounds and LLM to a Bedrock gateway and guarded agents. The last 2 levels of every track are the onsite ones, and the final one is the boss: an editor that listens to `BtbFight` stages every exercise there as a fight.
+Every bundled track lives in `tracks/<id>.json` as a graph of concepts: levels in order, and in each one 3 to 6 concepts with an id, a title in Spanish and English and a line on where it is used in real work. Node and Python climb 14 levels, from returning a value to an LRU cache with TTL, a rate limiter or an idempotent ledger. React climbs to machine coding rounds and LLM to a Bedrock gateway and guarded agents. The last 2 levels of every track are the onsite ones, and the final one is the boss: an editor that listens to `BtbFight` stages every exercise as a fight, and the ones there as the boss.
 
 Each new exercise teaches one concept, picked in this order: one you missed last time, then one you solved clean only once, then the next new one. How big the step is depends on where you stand on it. A first exercise is the gentlest version, a second one asks a little more in a new situation, and after a miss the next one comes back a step smaller and aimed straight at what tripped you. The exercise may lean on what you already met, never on what comes later.
 
@@ -129,6 +129,10 @@ Set `"persona": "claire"` and Claire Redfield keeps you company: she greets you 
 Who feels what about you is yours and stays out of git: `relations.json` in the data folder adds to a coach by id, a key ending in `*` reaching every id that starts with it (`elizabeth-*` covers each role a played coach takes). Its `voice` is appended to the coach's own, so her lines, briefs, reviews and the moments of every exercise forged with her carry it, and `guests` names characters from outside her world with what they bring (`{ "Ada Wong": "has a crush on you and flirts a little" }`): half her exercises bring one of them into a small moment and the coach reacts in her own voice, without leaving her role.
 
 A persona is a JSON file in `personas/`: a `name`, a `voice` that the reviewer reads, an optional `portrait` and lines per language for each moment (`greet`, `ready`, `failed`, `failed_again`, `passed_clean`, `passed_struggled`, `hint`, `skip`, `level_up`, `debrief`). An optional `world` names the persona's franchise, its `supporting` characters, its `places` and its `lore`, the scenes of each character's own story keyed by name (Leon with the attache case and the merchant, Rebecca mixing herbs, Melina turning runes into levels). The persona is then your partner in every exercise and 3 supporting faces drawn from her world get a role, never from another franchise. One of them, or the persona herself, leads the exercise: the statement is told from a scene of that character's story and works the way it works in the games, and the soft romance stays a touch between the two of you. Each exercise forged with a persona also brings her line for every moment of it (opening it, failing, failing again, buying a hint, skipping, passing clean or with a fight), so she talks about that exercise instead of a generic line, and a level up or the end of the day add theirs after it. Each coach keeps her own lines per exercise. `btb greet` has the coach of the day greet you with how the last session went and what comes today, `btb debrief` closes the day naming each exercise and how it went, both written by Claude once per day and coach. `btb prepare` gets her day ready ahead: her greeting and her lines for every exercise already in today's queue. An optional `texts` per language says the CLI's and the editor's own messages in her voice (`goNext`, `allDone`, `working_next`, `stage_start`...), and `btb persona new` drafts them too. While a persona is set, the progress lines say she is the one forging, drawing and reviewing. Claire lives in Resident Evil and Malenia in Elden Ring, so an editor that passes the persona of the day keeps each day in one world, and new exercises forged for the other franchise wait until it comes back. Lines may use `{title}`, `{xp}`, `{time}`, `{level}` and `{hints}` (hints left, so a line that offers one is only said when there is one to give), filled from the round that just happened, and a line whose placeholders the round cannot fill is skipped. `btb persona new rennala --from="the Queen of the Full Moon, a patient teacher"` has Claude draft one into `personas/` in the data folder for you to read and tweak. With `--json` the line comes in `persona` (`id`, `name`, `portrait`, `moment`, `line`) so an editor can show it its own way.
+
+## The stage in your terminal
+
+The coach's world stages each exercise in the terminal too. It opens on a title card framed the way that world frames things, a failed submit names the test that brought you down in its own words (YOU DIED in the Lands Between, YOU ARE DEAD in Raccoon City, CUT! on Elizabeth's set) over the boss's health, which is the share of tests still failing, `btb test` shows only that health bar, and a pass is felled, cleared or wrapped. A coach without a world gets a plain stage, and `--json` never carries any of it.
 
 ## Configuration
 
@@ -254,7 +258,8 @@ vim.api.nvim_create_autocmd("User", {
 
 vim.api.nvim_create_autocmd("User", {
   pattern = "BtbFocus",
-  -- event.data.buf is a solution buffer: switch off anything else that would help too much
+  -- event.data: { buf, id, title, track, level, onsite, redo }, buf is a solution buffer: switch
+  -- off anything else that would help too much, or stage the exercise as it opens
   callback = function(event) end,
 })
 
@@ -267,8 +272,10 @@ vim.api.nvim_create_autocmd("User", {
 
 vim.api.nvim_create_autocmd("User", {
   pattern = "BtbFight",
-  -- event.data: { id, remaining, total, ok } after every run of an exercise from the final level
-  -- of its path, the boss, to stage it as a fight that loses one test at a time
+  -- event.data: { id, remaining, total, ok, onsite, title, practice, fallen } after every run of
+  -- an exercise, to stage it as a fight that loses one test at a time. onsite marks the final level
+  -- of its path, the boss, practice a run that only tried the tests and fallen the first test that
+  -- failed
   callback = function(event) end,
 })
 

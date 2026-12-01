@@ -72,7 +72,7 @@ function M.show_statement(readme)
 end
 
 ---Opens the solution in the current window and its statement beside it.
----@param data { id: string, path: string, readme: string, redo?: boolean }
+---@param data { id: string, path: string, readme: string, redo?: boolean, title?: string, track?: string, level?: integer, onsite?: boolean }
 ---@return integer buf the solution buffer
 function M.open_exercise(data)
   local editor = vim.api.nvim_get_current_win()
@@ -84,6 +84,11 @@ function M.open_exercise(data)
   local buf = vim.api.nvim_get_current_buf()
   vim.b[buf].btb_exercise = data.id
   vim.b[buf].btb_redo = data.redo == true
+  -- what the config needs to stage the exercise as it opens
+  vim.b[buf].btb_title = data.title
+  vim.b[buf].btb_track = data.track
+  vim.b[buf].btb_level = data.level
+  vim.b[buf].btb_onsite = data.onsite == true
   M.show_statement(data.readme)
   vim.api.nvim_set_current_win(editor)
   return buf
